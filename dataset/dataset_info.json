@@ -1,0 +1,46 @@
+{
+    "dataset_name": "Pix2PixHD_YandexMaps (Aligned Schematic Map and Satellite Pairs)",
+    "dataset_source": "https://huggingface.co/datasets/valeriylo/Pix2PixHD_YandexMaps",
+    "canonical_paper_reference": "Image-to-Image Translation with Conditional Adversarial Networks (Pix2Pix, CVPR 2017)",
+    "download_date": "2026-11-24",
+    "license": "MIT License",
+    "storage_type": "Paired RGB Image Folders & Pix2Pix Horizontal Composites",
+    "total_image_count": 100,
+    "paired_image_count": 50,
+    "input_domain": "Schematic / Cartographic Street & Land-Use Maps",
+    "target_domain": "Aerial / Satellite Orthophotography",
+    "raw_image_dimensions": {
+        "width": 2940,
+        "height": 2940,
+        "aspect_ratio": "1:1"
+    },
+    "processed_image_dimensions": {
+        "individual_width": 256,
+        "individual_height": 256,
+        "composite_width": 512,
+        "composite_height": 256
+    },
+    "image_formats": [
+        "JPEG"
+    ],
+    "color_modes": [
+        "RGB"
+    ],
+    "corrupted_images_detected": 0,
+    "splits": {
+        "random_seed": 42,
+        "train_pairs": 40,
+        "train_percentage": 80.0,
+        "validation_pairs": 5,
+        "validation_percentage": 10.0,
+        "test_pairs": 5,
+        "test_percentage": 10.0
+    },
+    "storage_statistics": {
+        "raw_size_mb": 93.24,
+        "map_category_mb": 17.03,
+        "satellite_category_mb": 76.21
+    },
+    "preprocessing_status": "Complete (Raw preserved, 256x256 individual resized splits created, 512x256 composite pairs generated)",
+    "verification_status": "100% Verified and Aligned"
+}

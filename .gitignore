@@ -1,0 +1,73 @@
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# Large datasets
+dataset/raw/*
+dataset/processed/*
+dataset/train/*
+dataset/validation/*
+dataset/test/*
+TerraVisionAI/dataset/raw/*
+TerraVisionAI/dataset/processed/*
+TerraVisionAI/dataset/train/*
+TerraVisionAI/dataset/validation/*
+TerraVisionAI/dataset/test/*
+!dataset/**/.gitkeep
+!TerraVisionAI/**/.gitkeep
+
+# Model checkpoints and trained weights
+checkpoints/*
+!checkpoints/.gitkeep
+TerraVisionAI/checkpoints/*
+!TerraVisionAI/checkpoints/.gitkeep
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# Generated outputs, comparisons, and training artifacts
+outputs/generated/*
+outputs/comparisons/*
+outputs/training_samples/*
+outputs/training_plots/*
+TerraVisionAI/outputs/generated/*
+TerraVisionAI/outputs/comparisons/*
+TerraVisionAI/outputs/training_samples/*
+TerraVisionAI/outputs/training_plots/*
+!outputs/**/.gitkeep
+!TerraVisionAI/outputs/**/.gitkeep
+
+# Logs
+logs/*
+!logs/.gitkeep
+TerraVisionAI/logs/*
+!TerraVisionAI/logs/.gitkeep
+*.log
+
+# Environment variables and secrets
+.env
+.env.local
+*.env
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
