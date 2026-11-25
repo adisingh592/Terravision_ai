@@ -23,8 +23,8 @@ echo   - Mixed Prec : Enabled (AMP)
 echo   - Device     : CUDA
 echo.
 echo Training progress, sample images, and checkpoints will be saved to:
-echo   - Checkpoints : checkpoints\
-echo   - Visuals     : outputs\training_samples\
+echo   - Checkpoints : checkpoints\experiments\baseline\
+echo   - Visuals     : outputs\experiments\baseline\
 echo   - Loss Log    : logs\training_history.csv
 echo.
 echo Press Ctrl+C at any time to safely halt training and save an

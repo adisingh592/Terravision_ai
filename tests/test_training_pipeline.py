@@ -283,7 +283,9 @@ def run_pipeline_tests():
             use_amp=True,
             resume_checkpoint=None,
             device=DEVICE,
-            dry_run=True
+            dry_run=True,
+            experiment_name="dry_run_test",
+            overwrite_experiment=True
         )
         print("  -> PASSED: Dry run completed 1 epoch across 2 batches without error.")
         passed_count += 1

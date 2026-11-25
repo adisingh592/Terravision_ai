@@ -8,13 +8,13 @@ echo ======================================================================
 echo.
 echo Checking for previous checkpoints...
 
-set CHECKPOINT_PATH=checkpoints\latest_checkpoint.pth
+set CHECKPOINT_PATH=checkpoints\experiments\baseline\latest_checkpoint.pth
 
 if not exist "%CHECKPOINT_PATH%" (
-    if exist "checkpoints\interrupted_checkpoint.pth" (
-        set CHECKPOINT_PATH=checkpoints\interrupted_checkpoint.pth
+    if exist "checkpoints\experiments\baseline\interrupted_checkpoint.pth" (
+        set CHECKPOINT_PATH=checkpoints\experiments\baseline\interrupted_checkpoint.pth
     ) else (
-        echo [ERROR] No existing checkpoint found in checkpoints\ directory!
+        echo [ERROR] No existing checkpoint found in checkpoints\experiments\baseline\ directory!
         echo Please run 'run_training.bat' first to begin training.
         pause
         exit /b 1

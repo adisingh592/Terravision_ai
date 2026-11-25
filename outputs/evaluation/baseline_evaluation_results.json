@@ -1,0 +1,44 @@
+{
+    "experiment": "baseline",
+    "checkpoint": "G:\\genai project\\checkpoints\\experiments\\baseline\\best_model.pth",
+    "checkpoint_epoch": 73,
+    "checkpoint_val_l1": 0.2292058825492859,
+    "test_image_count": 5,
+    "mean_psnr_db": 15.5732,
+    "mean_ssim": 0.1674,
+    "mean_mae": 0.1315,
+    "fid_note": "Omitted: FID requires large sample sizes (typically >= 2048) and is unreliable on n=5 test images.",
+    "per_image": [
+        {
+            "filename": "2.jpg",
+            "psnr_db": 14.9963,
+            "ssim": 0.1534,
+            "mae": 0.1371
+        },
+        {
+            "filename": "8.jpg",
+            "psnr_db": 15.0823,
+            "ssim": 0.1404,
+            "mae": 0.1391
+        },
+        {
+            "filename": "16.jpg",
+            "psnr_db": 16.6258,
+            "ssim": 0.2646,
+            "mae": 0.1182
+        },
+        {
+            "filename": "18.jpg",
+            "psnr_db": 14.7669,
+            "ssim": 0.0921,
+            "mae": 0.1455
+        },
+        {
+            "filename": "41.jpg",
+            "psnr_db": 16.3949,
+            "ssim": 0.1865,
+            "mae": 0.1175
+        }
+    ],
+    "comparison_image": "G:\\genai project\\outputs\\evaluation\\test_comparison.png"
+}

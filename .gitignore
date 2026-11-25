@@ -44,11 +44,11 @@ TerraVisionAI/checkpoints/*
 outputs/generated/*
 outputs/comparisons/*
 outputs/training_samples/*
-outputs/training_plots/*
+outputs/experiments/*
 TerraVisionAI/outputs/generated/*
 TerraVisionAI/outputs/comparisons/*
 TerraVisionAI/outputs/training_samples/*
-TerraVisionAI/outputs/training_plots/*
+TerraVisionAI/outputs/experiments/*
 !outputs/**/.gitkeep
 !TerraVisionAI/outputs/**/.gitkeep
 
