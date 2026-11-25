@@ -1,224 +1,233 @@
 # TerraVision AI – Schematic-to-Satellite Style Renderer
 
-> **Current Status: Phase 4 – Model Training & Optimization Pipeline Implemented**  
-> *(Phase 1 Environment Setup, Phase 2 Dataset Pipeline, Phase 3 Pix2Pix Architecture, and Phase 4 Training Pipeline are completed and 100% verified. Full training is prepared for manual launch via `run_training.bat`.)*
+**An image-to-image translation system using a Pix2Pix Conditional GAN (U-Net Generator + 70×70 PatchGAN Discriminator) to convert schematic land-use and street maps into realistic satellite-style imagery.**
+
+> **Project Status:** **Phase 4 Complete & Verified** — Environment setup, paired dataset pipeline, Pix2Pix architecture, and GPU-accelerated AMP training pipeline are implemented and passing all automated checks (8/8 model tests, 18/18 training pipeline tests). Full training is ready for manual launch via [`run_training.bat`](run_training.bat).
 
 ---
 
-## 1. Project Overview
+## Project Roadmap & Phase Status
 
-**TerraVision AI** is an image-to-image translation system designed to convert schematic land-use maps and architectural/urban layouts into realistic, satellite-style visualizations using Generative AI (GANs).
-
----
-
-## 2. Project Goal
-
-The goal of TerraVision AI is to automate the translation between abstract cadastral/schematic land-use plans and synthetic satellite imagery using conditional Generative Adversarial Networks (Pix2Pix) featuring a U-Net generator and a PatchGAN discriminator.
-
-- **Phase 1 (Completed)**: Configured Python 3.13 virtual environment with CUDA 12.8 GPU acceleration (NVIDIA RTX 3050 6GB) and verified core computer vision/PyTorch packages.
-- **Phase 2 (Completed)**: Researched geospatial datasets, acquired pixel-aligned paired schematic-to-satellite imagery, created diagnostic/verification tooling, generated previews, and established reproducible train/val/test splits.
-- **Phase 3 (Completed)**: Implemented complete Pix2Pix conditional GAN architecture in PyTorch (U-Net Generator with skip connections, 70x70 PatchGAN Discriminator, Adversarial + L1 Loss, Adam optimizers), verified across CPU and CUDA GPU.
-- **Phase 4 (Completed)**: Implemented and verified the full GPU-accelerated Pix2Pix training pipeline with Automatic Mixed Precision (AMP), multi-tier checkpointing, validation metrics, synchronized augmentation, history plotting, and manual batch execution scripts.
+| Phase | Milestone | Status | Key Deliverables & Verification |
+| :--- | :--- | :--- | :--- |
+| **Phase 1** | Environment & GPU Setup | ✅ Completed | Python 3.13 `.venv`, PyTorch `2.11.0+cu128` (CUDA 12.8 on RTX 3050 6GB), VS Code & diagnostics |
+| **Phase 2** | Dataset Research & Preparation | ✅ Completed | 50 aligned pairs (`Pix2PixHD_YandexMaps`), 80/10/10 split (`40/5/5`), 0 corrupted images |
+| **Phase 3** | Pix2Pix Model Architecture | ✅ Completed | U-Net Generator (54.4M params), PatchGAN Discriminator (2.8M params), 8/8 CPU & GPU tests |
+| **Phase 4** | Training & Optimization Pipeline | ✅ Completed | AMP training loop, synchronized augmentation, checkpointing, CSV logs, plotter, 18/18 tests |
+| **Phase 5** | Inference & Quantitative Evaluation | ⏳ Planned | Single/batch generation (`inference/`), PSNR / SSIM / FID metrics (`evaluation/`) |
+| **Phase 6** | Interactive Web Application | ⏳ Planned | Streamlit schematic-to-satellite web UI (`app/`) |
 
 ---
 
-## 3. Technologies Used
+## 1. Overview & Visual Pipeline
 
-- **Programming Language**: Python 3.13+
-- **Deep Learning Framework**: PyTorch (with CUDA GPU acceleration & AMP)
-- **Generative AI Architecture**: Pix2Pix Conditional GAN (U-Net Generator + PatchGAN Discriminator)
-- **Computer Vision & Image Processing**: OpenCV, Pillow (PIL), NumPy, Matplotlib, Scikit-Image
-- **Utilities & Tracking**: tqdm, CSV logging
-- **Interactive Web UI (Future Phase)**: Streamlit
-- **Hardware Acceleration**: NVIDIA CUDA Toolkit / cu128 runtime (GeForce RTX 3050 Laptop GPU)
-
----
-
-## 4. Project Folder Structure
+**TerraVision AI** learns a conditional mapping $G: x \to y$ from abstract cartographic/land-use maps ($x$) to synthetic satellite orthophotography ($y$) while preserving road geometry, intersections, water bodies, vegetation, and urban footprints.
 
 ```
-TerraVisionAI/
-├── dataset/                     # Dataset storage
-│   ├── raw/
-│   │   └── pix2pix_maps/        # Raw high-resolution paired images (2940x2940)
-│   │       ├── maps/            # Input schematic maps
-│   │       └── satellites/      # Target satellite imagery
-│   ├── processed/               # Standard 512x256 composite pairs [Map | Satellite]
-│   ├── train/                   # 80% Training split (256x256 pairs)
-│   ├── validation/              # 10% Validation split (256x256 pairs)
-│   ├── test/                    # 10% Testing split (256x256 pairs)
-│   ├── dataset_info.json        # Machine-readable dataset metadata
-│   └── dataset_split_manifest.json # Split filenames and manifest
-├── models/                      # Pix2Pix model architecture modules
-│   ├── config.py                # Centralized hyperparameters & device selection
-│   ├── generator.py             # U-Net Generator with skip connections (54.4M params)
-│   ├── discriminator.py         # 70x70 PatchGAN Discriminator (2.8M params)
-│   ├── losses.py                # Adversarial BCE loss + Weighted L1 reconstruction loss
-│   └── optimizers.py            # Adam optimizers for Generator and Discriminator
-├── tests/                       # Model & pipeline verification suites
-│   ├── test_models.py           # Unit tests across CPU and CUDA GPU (8/8 passing)
-│   ├── model_summary.py         # Model architecture & parameter counter
-│   ├── test_forward_pass.py     # End-to-end forward pass pipeline test
-│   └── test_training_pipeline.py# Phase 4 verification suite (18/18 passing)
-├── training/                    # Training pipeline modules
-│   ├── dataloader.py            # PyTorch DataLoader with Windows-safe settings
-│   ├── train_config.py          # Training hyperparameters & directory paths
-│   └── train.py                 # Complete Pix2Pix training loop with AMP & checkpointing
-├── preprocessing/               # Analysis, verification, download, and preparation scripts
-│   ├── dataset_loader.py        # PairedMapDataset with synchronized data augmentation
-│   ├── download_dataset.py      # Automated dataset downloader with retry logic
-│   ├── analyze_dataset.py       # Diagnostic script (file counts, dimensions, corruption checks)
-│   ├── verify_pairs.py          # Pair parity and dimension alignment checker
-│   ├── create_visualizations.py # Pair comparison and contact sheet generator
-│   └── prepare_and_split.py     # 80/10/10 split and 256x256 resizing pipeline
-├── evaluation/                  # Quality metrics and training history visualization
-│   └── plot_training_history.py # 4-panel training loss curve visualizer
-├── inference/                   # Model inference, single image generation, batch processing (Phase 5)
-├── app/                         # Streamlit web application frontend (Phase 6)
-├── outputs/                     # Saved model outputs & visualizations
-│   ├── dataset_preview/         # Side-by-side previews and dataset contact sheet
-│   ├── model_verification/      # Forward pass visual test artifacts
-│   ├── training_samples/        # Validation visual comparison grids generated during training
-│   ├── training_plots/          # Generated training curves (training_curves.png)
-│   ├── generated/               # Generated synthetic satellite images
-│   └── comparisons/             # Comparison images (Input | Generated | Ground Truth)
-├── checkpoints/                 # Saved model weights (.pth)
-├── logs/                        # Training logs and metrics (training_history.csv)
-├── run_training.bat             # One-click Windows batch launcher for training
-├── resume_training.bat          # One-click Windows batch launcher to resume training
-└── docs/                        # Documentation and phase reports
-    ├── PHASE_1_REPORT.md        # Detailed Phase 1 environment report
-    ├── PHASE_2_DATASET_REPORT.md# Comprehensive Phase 2 dataset report
-    ├── PHASE_3_MODEL_ARCHITECTURE.md # Detailed Phase 3 model architecture report
-    └── PHASE_4_TRAINING_PIPELINE.md  # Detailed Phase 4 training pipeline report
+[Schematic Map (3×256×256)]
+         │
+         ├──► [U-Net Generator G] ──► [Generated Satellite (3×256×256)]
+         │                                       │
+         └───────────────► Concat ◄──────────────┤  (or Real Satellite y)
+                              │
+                              ▼
+                  [70×70 PatchGAN D] ──► [30×30 Realism Patch Map]
+```
+
+### Dataset Preview (`Pix2PixHD_YandexMaps`)
+
+![Dataset Preview Contact Sheet](outputs/dataset_preview/dataset_contact_sheet.png)
+
+---
+
+## 2. Tech Stack
+
+- **Language:** Python 3.13+
+- **Deep Learning:** PyTorch (`2.11.0+cu128`), TorchVision (`0.26.0+cu128`), Automatic Mixed Precision (`torch.amp`)
+- **Architecture:** Pix2Pix Conditional GAN (U-Net 256 Generator + 70×70 PatchGAN Discriminator)
+- **Image Processing & Visualization:** OpenCV, Pillow (PIL), NumPy, Matplotlib, Scikit-Image
+- **Hardware Acceleration:** NVIDIA CUDA (tested on NVIDIA GeForce RTX 3050 6GB Laptop GPU) with automatic CPU fallback
+- **Web Frontend (Phase 6):** Streamlit
+
+---
+
+## 3. Repository Structure
+
+```text
+.
+├── .vscode/                         # VS Code interpreter & extension settings
+├── checkpoints/                     # Saved model weights (.pth ignored by git)
+├── dataset/
+│   ├── raw/                         # Raw 2940×2940 map & satellite pairs (ignored)
+│   ├── processed/                   # 512×256 [Map | Satellite] composites (ignored)
+│   ├── train/                       # 40 training pairs at 256×256 (ignored)
+│   ├── validation/                  # 5 validation pairs at 256×256 (ignored)
+│   ├── test/                        # 5 test pairs at 256×256 (ignored)
+│   ├── dataset_info.json            # Dataset metadata & statistics
+│   └── dataset_split_manifest.json  # Reproducible split manifest (seed=42)
+├── docs/                            # Phase reports & viva Q&A
+│   ├── PHASE_1_REPORT.md
+│   ├── PHASE_2_DATASET_REPORT.md
+│   ├── PHASE_3_MODEL_ARCHITECTURE.md
+│   └── PHASE_4_TRAINING_PIPELINE.md
+├── evaluation/
+│   └── plot_training_history.py     # 4-panel training & validation loss plotter
+├── logs/                            # Training CSV logs (ignored by git)
+├── models/
+│   ├── config.py                    # Centralized architecture & device config
+│   ├── generator.py                 # U-Net 256 Generator (54,414,019 params)
+│   ├── discriminator.py             # 70×70 PatchGAN Discriminator (2,768,705 params)
+│   ├── losses.py                    # BCEWithLogits adversarial + L1 reconstruction loss
+│   └── optimizers.py                # Adam optimizers (lr=0.0002, betas=(0.5, 0.999))
+├── outputs/
+│   ├── dataset_preview/             # Contact sheet & paired sample previews
+│   ├── model_verification/          # Forward-pass pipeline verification image
+│   ├── training_samples/            # Epoch visual comparison grids (ignored)
+│   └── training_plots/              # Generated loss charts (ignored)
+├── preprocessing/
+│   ├── download_dataset.py          # Automated dataset downloader with retry logic
+│   ├── prepare_and_split.py         # 80/10/10 split & 256×256 resizing pipeline
+│   ├── analyze_dataset.py           # Resolution, format & corruption diagnostics
+│   ├── verify_pairs.py              # Pair alignment & parity checker
+│   ├── create_visualizations.py     # Preview & contact sheet generator
+│   └── dataset_loader.py            # PairedMapDataset with synchronized augmentation
+├── tests/
+│   ├── model_summary.py             # Layer-by-layer summary & parameter counts
+│   ├── test_models.py               # Model unit tests across CPU & CUDA (8/8)
+│   ├── test_forward_pass.py         # End-to-end forward pass & visual test
+│   └── test_training_pipeline.py    # Full Phase 4 pipeline verification suite (18/18)
+├── training/
+│   ├── dataloader.py                # Windows-safe DataLoader (num_workers=0, pin_memory)
+│   ├── train_config.py              # Training hyperparameters, AMP & directory setup
+│   └── train.py                     # Complete Pix2Pix training loop & checkpointing
+├── TerraVisionAI/                   # Mirrored project directory structure
+├── check_environment.py             # Phase 1 Python/OpenCV/GPU environment check
+├── test_gpu.py                      # CUDA tensor creation & speed benchmark
+├── test_image_libraries.py          # Pillow, OpenCV, Matplotlib & skimage smoke test
+├── requirements.txt                 # Core Python package dependencies
+├── run_training.bat                 # One-click Windows launcher for 100-epoch training
+├── resume_training.bat              # One-click Windows launcher to resume training
+└── README.md
 ```
 
 ---
 
-## 5. Environment Setup Instructions
+## 4. Installation & Environment Setup (Windows)
 
 ### Prerequisites
-- Windows 10/11 with an NVIDIA GPU.
-- Python 3.10+ (tested with Python 3.13).
-- NVIDIA Graphics Driver (Version 550+ / 617+).
+- Windows 10/11 with an NVIDIA GPU (CUDA-capable) and updated NVIDIA drivers
+- Python 3.10+ (tested on Python 3.13)
+- Git
 
----
+### Setup Steps
 
-## 6. Virtual Environment Activation (Windows)
-
-1. **Clone or Open the Project Directory**:
+1. **Clone the repository:**
    ```powershell
-   cd "G:\genai project"
+   git clone https://github.com/adisingh592/Terravision_ai.git
+   cd Terravision_ai
    ```
 
-2. **Create the Virtual Environment** (if not already created):
+2. **Create and activate the virtual environment:**
    ```powershell
    python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
    ```
+   *(If PowerShell blocks script execution, run `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser` once, or use `.venv\Scripts\activate.bat` in Command Prompt.)*
 
-3. **Activate the Virtual Environment**:
-   - In PowerShell:
-     ```powershell
-     .\.venv\Scripts\Activate.ps1
-     ```
-     *(If script execution is disabled on your system, run `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser` once).*
-   - In Command Prompt (cmd.exe):
-     ```cmd
-     .venv\Scripts\activate.bat
-     ```
-
----
-
-## 7. Dependency Installation Instructions
-
-To ensure PyTorch correctly detects your NVIDIA GPU and CUDA runtime, install PyTorch **first** with the CUDA index before installing the general requirements:
-
-1. **Install PyTorch with CUDA support**:
+3. **Install PyTorch with CUDA support first, then remaining dependencies:**
    ```powershell
    pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
-   ```
-
-2. **Install Remaining Dependencies**:
-   ```powershell
    pip install -r requirements.txt
    ```
 
----
-
-## 8. GPU Verification Instructions
-
-To verify that PyTorch is recognizing your NVIDIA GPU and that CUDA is operational, run:
-
-```powershell
-python test_gpu.py
-```
+4. **Verify GPU & environment:**
+   ```powershell
+   python check_environment.py
+   python test_gpu.py
+   python test_image_libraries.py
+   ```
 
 ---
 
-## 9. Phase 1 & 2 Verification Commands
+## 5. Dataset Acquisition & Preparation (Phase 2)
+
+Large dataset images are excluded from Git via [`.gitignore`](.gitignore). After cloning, download and prepare the dataset (`Pix2PixHD_YandexMaps`, MIT License — 50 raw $2940 \times 2940$ aligned pairs $\to$ 40 train / 5 validation / 5 test pairs at $256 \times 256$):
 
 ```powershell
-# Environment diagnostics
-python check_environment.py
+# 1. Download raw aligned map-satellite pairs
+python preprocessing/download_dataset.py
 
-# Dataset diagnostics
+# 2. Resize to 256x256 and create reproducible 80/10/10 splits (seed=42)
+python preprocessing/prepare_and_split.py
+
+# 3. Verify integrity, pair parity, and regenerate previews
 python preprocessing/analyze_dataset.py
-
-# Pair parity verification
 python preprocessing/verify_pairs.py
-
-# Generate dataset preview contact sheet
 python preprocessing/create_visualizations.py
 ```
 
 ---
 
-## 10. Phase 3: Model Architecture & Testing
+## 6. Model Architecture & Verification (Phase 3)
 
-### Architecture Specifications
-- **Generator**: U-Net 256 (`models/generator.py`)
-  - 8 downsampling encoder blocks, 1 bottleneck, 7 upsampling decoder blocks with skip connections, 1 Tanh output layer.
-  - Parameters: **54,414,019** (100% trainable).
-  - Preserves exact street geometry while mapping into photographic texture space.
-- **Discriminator**: 70x70 PatchGAN (`models/discriminator.py`)
-  - Evaluates local $70 \times 70$ image patches on a $30 \times 30$ grid.
-  - Inputs: Channel-concatenated Map + Candidate Satellite image $[B, 6, 256, 256]$.
-  - Parameters: **2,768,705** (100% trainable).
-  - Encourages high-frequency realism, sharp boundaries, and realistic ground surfaces.
-- **Loss Functions** (`models/losses.py`):
-  - Adversarial Loss: `nn.BCEWithLogitsLoss`
-  - Content / Reconstruction Loss: `nn.L1Loss`
-  - Generator Objective: $\mathcal{L}_G = \mathcal{L}_{\text{adv}} + 100 \cdot \mathcal{L}_{L1}$
-- **Optimizers** (`models/optimizers.py`):
-  - Two separate Adam optimizers ($\alpha = 0.0002, \beta_1 = 0.5, \beta_2 = 0.999$).
+| Component | Architecture | Parameters | Key Details |
+| :--- | :--- | :--- | :--- |
+| **Generator** | `UNetGenerator` (U-Net 256) | 54,414,019 | 8 encoder blocks, bottleneck, 7 decoder blocks with skip connections, `Tanh` output |
+| **Discriminator** | `PatchGANDiscriminator` (70×70) | 2,768,705 | Conditional input `[Map, Satellite]` (`6×256×256`) $\to$ `1×30×30` patch logits |
+| **Losses** | `Pix2PixLosses` | — | $\mathcal{L}_G = \mathcal{L}_{\text{BCEWithLogits}} + 100.0 \cdot \mathcal{L}_{L1}$ |
+| **Optimizers** | Dual Adam | — | `lr = 0.0002`, `betas = (0.5, 0.999)` |
 
-### Running Phase 3 Tests
+Run the Phase 3 verification checks:
+```powershell
+python tests/test_models.py        # 8/8 unit tests across CPU & CUDA
+python tests/model_summary.py      # Print layer-by-layer architecture summary
+python tests/test_forward_pass.py  # End-to-end forward pass & visual test
+```
 
-1. **Run Full Model Test Suite** (CPU & GPU execution, shape tests, loss stability):
-   ```powershell
-   python tests/test_models.py
-   ```
-   *Runs 8 test cases verifying Generator, Discriminator, Loss functions, and Optimizers across both CPU and CUDA devices.*
-
-2. **Display Model Architecture & Parameter Counts**:
-   ```powershell
-   python tests/model_summary.py
-   ```
-   *Displays detailed layer-by-layer breakdown and exact parameter counts for Generator and Discriminator.*
-
-3. **Run End-to-End Forward Pass Verification**:
-   ```powershell
-   python tests/test_forward_pass.py
-   ```
-   *Executes complete `Map -> Generator -> Fake Sat -> Discriminator -> Loss` pipeline and writes visual artifact to `outputs/model_verification/forward_pass_test.png`.*
+![Forward Pass Verification](outputs/model_verification/forward_pass_test.png)
 
 ---
 
-## 11. Next Steps (Phase 4 Preview)
+## 7. Training Pipeline & Usage (Phase 4)
 
-With Phase 1, Phase 2, and Phase 3 completed, the project advances to **Phase 4: Model Training and Optimization**:
-- Custom PyTorch `Dataset` and `DataLoader` for loading paired images.
-- Data augmentation pipeline (Random horizontal flip, scaling $286 \to 256$ crop).
-- Adversarial training loop with alternating Discriminator and Generator updates.
-- Checkpoint saving mechanism in `checkpoints/`.
-- Training loss logging and visualization in `logs/`.
+The training engine in [`training/train.py`](training/train.py) includes:
+- **Synchronized Spatial Augmentation:** Identical jitter crop ($286 \to 256$) and horizontal/vertical flips applied simultaneously to map and satellite pairs.
+- **Automatic Mixed Precision (AMP):** `torch.amp.autocast('cuda')` and `GradScaler('cuda')` keep peak GPU usage around ~1.4 GB on a 6 GB RTX 3050.
+- **Gradient Isolation:** `fake_sats.detach()` isolates Generator weights during Discriminator updates.
+- **Multi-Tier Checkpointing:** Saves `latest_checkpoint.pth`, `best_model.pth` (lowest validation L1), periodic `pix2pix_epoch_{N}.pth` every 10 epochs, and `interrupted_checkpoint.pth` on `Ctrl+C`.
+- **Progress Tracking:** Logs metrics per epoch to `logs/training_history.csv` and renders validation comparison grids `[Map | Generated | Ground Truth]` in `outputs/training_samples/`.
+
+### Verify the Training Pipeline (Small-Scale Test Suite)
+```powershell
+python tests/test_training_pipeline.py
+```
+*Runs 18 automated checks including DataLoader batching, forward/backward steps, gradient detachment, AMP stability, checkpoint save/load, validation loop, VRAM safety, and a 1-epoch/2-batch dry run.*
+
+### Launch or Resume Full Training
+- **Windows One-Click Launchers:**
+  - Double-click [`run_training.bat`](run_training.bat) to start 100-epoch training (`batch_size=4`, AMP enabled) and automatically generate loss plots on completion.
+  - Double-click [`resume_training.bat`](resume_training.bat) to resume from `checkpoints/latest_checkpoint.pth` (or `interrupted_checkpoint.pth`).
+- **Command Line:**
+  ```powershell
+  # Start 100-epoch GPU training
+  .venv\Scripts\python.exe training\train.py --epochs 100 --batch-size 4
+
+  # Fast 1-epoch / 2-batch pipeline dry run
+  .venv\Scripts\python.exe training\train.py --dry-run
+
+  # Resume from a checkpoint
+  .venv\Scripts\python.exe training\train.py --resume checkpoints\latest_checkpoint.pth --epochs 100
+
+  # Generate 4-panel training & validation curves (outputs/training_plots/training_curves.png)
+  .venv\Scripts\python.exe evaluation\plot_training_history.py
+  ```
+
+---
+
+## 8. Documentation
+
+Detailed technical reports and viva defense notes for each completed phase are available in [`docs/`](docs/):
+- [Phase 1 Report — Environment & GPU Setup](docs/PHASE_1_REPORT.md)
+- [Phase 2 Report — Dataset Research, Analysis & Preparation](docs/PHASE_2_DATASET_REPORT.md)
+- [Phase 3 Report — Pix2Pix Model Architecture](docs/PHASE_3_MODEL_ARCHITECTURE.md)
+- [Phase 4 Report — Model Training & Optimization Pipeline](docs/PHASE_4_TRAINING_PIPELINE.md)
