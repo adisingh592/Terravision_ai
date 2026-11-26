@@ -54,12 +54,16 @@ DEFAULT_EXPERIMENT = "baseline"
 # -------------------------------------------------------------------------
 # Directories & File Paths
 # -------------------------------------------------------------------------
-TRAIN_MAPS_DIR = os.path.join(PROJECT_ROOT, "dataset", "train", "maps")
-TRAIN_SATS_DIR = os.path.join(PROJECT_ROOT, "dataset", "train", "satellites")
-VAL_MAPS_DIR = os.path.join(PROJECT_ROOT, "dataset", "validation", "maps")
-VAL_SATS_DIR = os.path.join(PROJECT_ROOT, "dataset", "validation", "satellites")
-TEST_MAPS_DIR = os.path.join(PROJECT_ROOT, "dataset", "test", "maps")
-TEST_SATS_DIR = os.path.join(PROJECT_ROOT, "dataset", "test", "satellites")
+DATASET_ROOT = os.environ.get("TERRAVISION_DATASET_ROOT", os.path.join(PROJECT_ROOT, "dataset"))
+if not os.path.isabs(DATASET_ROOT):
+    DATASET_ROOT = os.path.join(PROJECT_ROOT, DATASET_ROOT)
+
+TRAIN_MAPS_DIR = os.path.join(DATASET_ROOT, "train", "maps")
+TRAIN_SATS_DIR = os.path.join(DATASET_ROOT, "train", "satellites")
+VAL_MAPS_DIR = os.path.join(DATASET_ROOT, "validation", "maps")
+VAL_SATS_DIR = os.path.join(DATASET_ROOT, "validation", "satellites")
+TEST_MAPS_DIR = os.path.join(DATASET_ROOT, "test", "maps")
+TEST_SATS_DIR = os.path.join(DATASET_ROOT, "test", "satellites")
 
 CHECKPOINTS_DIR = os.path.join(PROJECT_ROOT, "checkpoints")
 EXPERIMENTS_CHECKPOINTS_DIR = os.path.join(CHECKPOINTS_DIR, "experiments")

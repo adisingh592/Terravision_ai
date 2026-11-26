@@ -21,10 +21,11 @@ from inference.predict import load_generator_for_inference, DEFAULT_CHECKPOINT
 
 def find_best_checkpoint():
     """
-    Locates the trained baseline best checkpoint and verifies its existence.
-    Falls back to latest_checkpoint.pth if best_model.pth is missing.
+    Locates the best trained Generator checkpoint (preferring the Phase 7
+    improved model over the baseline) and verifies its existence.
     """
     candidates = [
+        os.path.join(PROJECT_ROOT, "experiments", "phase7", "experiment_01", "checkpoints", "best_model.pth"),
         DEFAULT_CHECKPOINT,
         os.path.join(PROJECT_ROOT, "checkpoints", "experiments", "baseline", "latest_checkpoint.pth"),
         os.path.join(PROJECT_ROOT, "checkpoints", "best_model.pth"),

@@ -1,5 +1,5 @@
 import React from "react";
-import { Download, ExternalLink, Trash2, Clock } from "lucide-react";
+import { Download, ExternalLink, Trash2, Clock, SquarePen } from "lucide-react";
 import type { HistoryItem, OutputFormat } from "../types";
 
 interface HistoryViewProps {
@@ -8,6 +8,7 @@ interface HistoryViewProps {
   outputFormat: OutputFormat;
   onOpen: (item: HistoryItem) => void;
   onDelete: (id: number) => void;
+  onNewGeneration: () => void;
 }
 
 export const HistoryView: React.FC<HistoryViewProps> = ({
@@ -16,16 +17,27 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
   outputFormat,
   onOpen,
   onDelete,
+  onNewGeneration,
 }) => {
   return (
     <div className="mx-auto w-full max-w-[780px] px-4 py-10 animate-fade-in">
-      <div className="mb-8">
-        <h1 className="text-[24px] font-medium tracking-tight text-[#202124]">
-          History
-        </h1>
-        <p className="mt-1 text-[14px] text-[#5F6368]">
-          Previous schematic-to-satellite generation sessions.
-        </p>
+      <div className="mb-8 flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-[24px] font-medium tracking-tight text-[#202124]">
+            History
+          </h1>
+          <p className="mt-1 text-[14px] text-[#5F6368]">
+            Previous schematic-to-satellite generation sessions.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onNewGeneration}
+          className="flex shrink-0 items-center gap-2 rounded-full bg-[#4285F4] px-4 py-2 text-[13.5px] font-medium text-white shadow-sm transition-colors hover:bg-[#1967D2]"
+        >
+          <SquarePen className="h-4 w-4" />
+          <span>New Generation</span>
+        </button>
       </div>
 
       {loading ? (
@@ -39,8 +51,16 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
             No generations yet
           </p>
           <p className="mt-1 text-[13.5px] text-[#5F6368]">
-            Upload a schematic map in New Generation to get started.
+            Upload a schematic map to get started.
           </p>
+          <button
+            type="button"
+            onClick={onNewGeneration}
+            className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#4285F4] px-5 py-2 text-[13.5px] font-medium text-white shadow-sm transition-colors hover:bg-[#1967D2]"
+          >
+            <SquarePen className="h-4 w-4" />
+            New Generation
+          </button>
         </div>
       ) : (
         <div className="space-y-2.5">

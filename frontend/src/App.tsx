@@ -305,6 +305,10 @@ export const App: React.FC = () => {
               outputFormat={settings.outputFormat}
               onOpen={handleOpenHistoryItem}
               onDelete={handleDeleteHistoryItem}
+              onNewGeneration={() => {
+                handleRemoveFile();
+                setActiveSection("new");
+              }}
             />
           )}
 

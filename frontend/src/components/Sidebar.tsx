@@ -37,6 +37,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const handleNav = (section: NavSection) => {
     if (section === "new") {
       onNewGeneration();
+      onSelectSection("new");  // ← fix: always switch view to "new"
     } else {
       onSelectSection(section);
     }
