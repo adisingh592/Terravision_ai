@@ -1,0 +1,58 @@
+{
+    "checkpoint_path": "G:\\genai project\\checkpoints\\experiments\\baseline\\best_model.pth",
+    "checkpoint_epoch": 73,
+    "checkpoint_val_l1": 0.2292,
+    "dataset": {
+        "train": 40,
+        "val": 5,
+        "test": 5
+    },
+    "training_history": {
+        "epochs": 100,
+        "initial_train_l1": 0.3661,
+        "final_train_l1": 0.2478,
+        "min_val_l1": 0.2292,
+        "min_val_epoch": 73,
+        "max_val_l1": 1.1649,
+        "max_val_epoch": 23,
+        "final_val_l1": 0.3116,
+        "final_loss_d": 0.3587
+    },
+    "test_metrics": {
+        "psnr_db": 15.5732,
+        "ssim": 0.1674,
+        "mae": 0.1315,
+        "per_image": [
+            {
+                "filename": "2.jpg",
+                "psnr_db": 14.9963,
+                "ssim": 0.1534,
+                "mae": 0.1371
+            },
+            {
+                "filename": "8.jpg",
+                "psnr_db": 15.0823,
+                "ssim": 0.1404,
+                "mae": 0.1391
+            },
+            {
+                "filename": "16.jpg",
+                "psnr_db": 16.6258,
+                "ssim": 0.2646,
+                "mae": 0.1182
+            },
+            {
+                "filename": "18.jpg",
+                "psnr_db": 14.7669,
+                "ssim": 0.0921,
+                "mae": 0.1455
+            },
+            {
+                "filename": "41.jpg",
+                "psnr_db": 16.3949,
+                "ssim": 0.1865,
+                "mae": 0.1175
+            }
+        ]
+    }
+}

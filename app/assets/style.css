@@ -1,0 +1,145 @@
+/* TerraVision AI - Minimal Earth-Toned Research Tool Styling */
+
+.stApp {
+    background-color: #F6F8F6;
+    color: #1B2420;
+}
+
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1220px;
+}
+
+/* Header Card */
+.tv-header {
+    background: #FFFFFF;
+    border: 1px solid #DCE4DE;
+    border-left: 5px solid #2E6F40;
+    border-radius: 12px;
+    padding: 1.4rem 1.8rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 2px 8px rgba(27, 36, 32, 0.04);
+}
+
+.tv-title {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: #18231D;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.tv-tagline {
+    font-size: 0.98rem;
+    color: #2E6F40;
+    font-weight: 600;
+    margin: 0.2rem 0 0.35rem 0;
+}
+
+.tv-subtitle {
+    font-size: 0.92rem;
+    color: #4D5D53;
+    margin: 0;
+}
+
+/* Status Metric Cards */
+.tv-status-card {
+    background: #FFFFFF;
+    border: 1px solid #DCE4DE;
+    border-radius: 10px;
+    padding: 0.9rem 1.05rem;
+    box-shadow: 0 1px 4px rgba(27, 36, 32, 0.03);
+    height: 100%;
+}
+
+.tv-status-label {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #5C6D63;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.tv-status-value {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #18231D;
+    margin-bottom: 0.15rem;
+}
+
+.tv-status-sub {
+    font-size: 0.8rem;
+    color: #526359;
+}
+
+.tv-badge-ok {
+    display: inline-block;
+    background: #E8F3EB;
+    color: #215730;
+    border: 1px solid #C5DFCC;
+    border-radius: 999px;
+    padding: 0.12rem 0.55rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.tv-badge-warn {
+    display: inline-block;
+    background: #FDF3E3;
+    color: #8A5300;
+    border: 1px solid #F3D9AD;
+    border-radius: 999px;
+    padding: 0.12rem 0.55rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Workspace Section Cards */
+.tv-card {
+    background: #FFFFFF;
+    border: 1px solid #DCE4DE;
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 6px rgba(27, 36, 32, 0.03);
+}
+
+.tv-meta-row {
+    background: #F4F7F4;
+    border: 1px solid #E1E8E2;
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.85rem;
+    color: #36453C;
+    margin-top: 0.6rem;
+}
+
+/* Primary Buttons */
+div.stButton > button[kind="primary"] {
+    background-color: #2E6F40;
+    border-color: #2E6F40;
+    color: #FFFFFF;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 0.55rem 1.2rem;
+}
+
+div.stButton > button[kind="primary"]:hover {
+    background-color: #245832;
+    border-color: #245832;
+}
+
+div.stDownloadButton > button {
+    border-radius: 8px;
+    font-weight: 600;
+    border: 1px solid #2E6F40;
+    color: #215730;
+    background-color: #F0F7F2;
+}
+
+div.stDownloadButton > button:hover {
+    background-color: #E2EFE6;
+    border-color: #245832;
+}

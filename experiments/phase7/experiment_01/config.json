@@ -1,0 +1,18 @@
+{
+    "experiment": "phase7_experiment_01",
+    "hypothesis": "Increase lambda_l1 from 100.0 to 200.0 to improve layout fidelity and reduce checkerboard noise.",
+    "baseline_lambda_l1": 100.0,
+    "lambda_l1": 200.0,
+    "epochs": 100,
+    "batch_size": 4,
+    "lr_g": 0.0002,
+    "lr_d": 0.0002,
+    "betas": [
+        0.5,
+        0.999
+    ],
+    "image_size": 256,
+    "amp_enabled": true,
+    "seed": 42,
+    "device": "cuda:0"
+}

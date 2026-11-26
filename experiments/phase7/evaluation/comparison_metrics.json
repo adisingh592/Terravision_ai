@@ -1,0 +1,87 @@
+{
+    "baseline": {
+        "checkpoint": "G:\\genai project\\checkpoints\\experiments\\baseline\\best_model.pth",
+        "epoch": 73,
+        "val_loss_l1": 0.2292,
+        "mean_psnr_db": 15.5732,
+        "mean_ssim": 0.1674,
+        "mean_mae": 0.1315,
+        "per_image": [
+            {
+                "filename": "2.jpg",
+                "psnr_db": 14.99625621506264,
+                "ssim": 0.15344612300395966,
+                "mae": 0.13714584708213806
+            },
+            {
+                "filename": "8.jpg",
+                "psnr_db": 15.082270837941289,
+                "ssim": 0.140425443649292,
+                "mae": 0.13908003270626068
+            },
+            {
+                "filename": "16.jpg",
+                "psnr_db": 16.625784113739964,
+                "ssim": 0.264639675617218,
+                "mae": 0.11818037182092667
+            },
+            {
+                "filename": "18.jpg",
+                "psnr_db": 14.766909000404937,
+                "ssim": 0.09209936857223511,
+                "mae": 0.14552266895771027
+            },
+            {
+                "filename": "41.jpg",
+                "psnr_db": 16.394917122643037,
+                "ssim": 0.1865493804216385,
+                "mae": 0.11753663420677185
+            }
+        ]
+    },
+    "experiment_01": {
+        "checkpoint": "G:\\genai project\\experiments\\phase7\\experiment_01\\checkpoints\\best_model.pth",
+        "epoch": 91,
+        "val_loss_l1": 0.2299,
+        "mean_psnr_db": 16.0783,
+        "mean_ssim": 0.1833,
+        "mean_mae": 0.1218,
+        "per_image": [
+            {
+                "filename": "2.jpg",
+                "psnr_db": 15.028964361388235,
+                "ssim": 0.1607772260904312,
+                "mae": 0.13669268786907196
+            },
+            {
+                "filename": "8.jpg",
+                "psnr_db": 16.331845178702483,
+                "ssim": 0.15798436105251312,
+                "mae": 0.11722283810377121
+            },
+            {
+                "filename": "16.jpg",
+                "psnr_db": 16.33940809117161,
+                "ssim": 0.283243864774704,
+                "mae": 0.11303029209375381
+            },
+            {
+                "filename": "18.jpg",
+                "psnr_db": 16.2378415270768,
+                "ssim": 0.14227676391601562,
+                "mae": 0.12349629402160645
+            },
+            {
+                "filename": "41.jpg",
+                "psnr_db": 16.453315128034724,
+                "ssim": 0.17208687961101532,
+                "mae": 0.11872012168169022
+            }
+        ]
+    },
+    "difference_exp_minus_base": {
+        "psnr_db": 0.5051,
+        "ssim": 0.0159,
+        "mae": -0.0097
+    }
+}

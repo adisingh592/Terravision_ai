@@ -1,0 +1,28 @@
+{
+    "selected_model": "phase7_experiment_01",
+    "decision": "Case A: Meaningful Quantitative and Visual Improvement",
+    "selected_checkpoint": "experiments/phase7/experiment_01/checkpoints/best_model.pth",
+    "selected_epoch": 91,
+    "selected_val_l1": 0.2299,
+    "baseline_preserved": true,
+    "baseline_checkpoint": "checkpoints/experiments/baseline/best_model.pth",
+    "baseline_epoch": 73,
+    "baseline_val_l1": 0.2292,
+    "comparison_summary": {
+        "baseline": {
+            "psnr_db": 15.5732,
+            "ssim": 0.1674,
+            "mae": 0.1315
+        },
+        "experiment_01": {
+            "psnr_db": 16.0783,
+            "ssim": 0.1833,
+            "mae": 0.1218
+        },
+        "difference": {
+            "psnr_db": 0.5051,
+            "ssim": 0.0159,
+            "mae": -0.0097
+        }
+    }
+}

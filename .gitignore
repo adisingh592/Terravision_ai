@@ -39,16 +39,21 @@ TerraVisionAI/checkpoints/*
 *.pt
 *.ckpt
 *.safetensors
+experiments/**/samples/*
 
 # Generated outputs, comparisons, and training artifacts
 outputs/generated/*
 outputs/comparisons/*
 outputs/training_samples/*
 outputs/experiments/*
+outputs/app_uploads/*
+outputs/app_history/*
 TerraVisionAI/outputs/generated/*
 TerraVisionAI/outputs/comparisons/*
 TerraVisionAI/outputs/training_samples/*
 TerraVisionAI/outputs/experiments/*
+TerraVisionAI/outputs/app_uploads/*
+TerraVisionAI/outputs/app_history/*
 !outputs/**/.gitkeep
 !TerraVisionAI/outputs/**/.gitkeep
 
@@ -71,3 +76,9 @@ Thumbs.db
 !.vscode/settings.json
 !.vscode/extensions.json
 .idea/
+
+# Frontend build & dependencies
+frontend/node_modules/
+frontend/dist/
+TerraVisionAI/frontend/node_modules/
+TerraVisionAI/frontend/dist/

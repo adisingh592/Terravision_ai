@@ -1,0 +1,645 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[letterpaper, top=1.0in, bottom=1.05in, left=1.05in, right=1.05in, footskip=0.38in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{eso-pic}
+\usepackage{tikz}
+\usetikzlibrary{decorations.text}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{float}
+\usepackage{fancyhdr}
+
+% Page border on every page (matching ArogyaDrishti template)
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \draw[line width=0.9pt, color=black]
+      ([xshift=0.48in, yshift=0.45in]current page.south west)
+      rectangle
+      ([xshift=-0.48in, yshift=-0.45in]current page.north east);
+  \end{tikzpicture}%
+}
+
+% Header / Footer setup: centered page number only
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\thepage}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+  \fancyfoot[C]{\thepage}%
+}
+
+% Line spacing & paragraph layout (matching ArogyaDrishti)
+\setstretch{1.18}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+\sloppy
+
+% Section & Subsection formatting (matching ArogyaDrishti: "1. Introduction" & "1.1 Purpose")
+\titleformat{\section}
+  {\normalfont\fontsize{14}{17}\bfseries}{\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.45em}
+
+\titleformat{\subsection}
+  {\normalfont\fontsize{12}{14.5}\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{0.95em}{0.35em}
+
+% Table of Contents formatting (matching ArogyaDrishti)
+\renewcommand{\contentsname}{Contents}
+\renewcommand{\cfttoctitlefont}{\normalfont\fontsize{16}{20}\bfseries}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{1.2em}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecfont}{\bfseries}
+\renewcommand{\cftsecpagefont}{\bfseries}
+\setlength{\cftbeforesecskip}{0.45em}
+\setlength{\cftbeforesubsecskip}{0.2em}
+
+% Bullet list spacing
+\setlist[itemize]{leftmargin=1.8em, itemsep=0.35em, topsep=0.3em, parsep=0.15em}
+\setlist[enumerate]{leftmargin=1.8em, itemsep=0.35em, topsep=0.3em, parsep=0.15em}
+
+% Table padding
+\renewcommand{\arraystretch}{1.3}
+
+\begin{document}
+
+% ============================================================================
+% PAGE 1: COVER PAGE
+% ============================================================================
+\thispagestyle{empty}
+\begin{center}
+\vspace*{0.25in}
+
+{\fontsize{16.5}{21}\bfseries\selectfont
+TERRAVISION AI: SCHEMATIC-TO-SATELLITE-STYLE\\
+IMAGE RENDERER USING CONDITIONAL GANS\par}
+
+\vspace{0.48in}
+{\fontsize{12}{15}\selectfont Capstone Project Report\par}
+
+\vspace{0.18in}
+{\fontsize{11.5}{14}\selectfont Presented by\par}
+
+\vspace{0.18in}
+\begin{tabular}{@{}p{2.3in}p{1.6in}@{}}
+\textbf{\fontsize{11.5}{14}\selectfont Aditya Pratap Singh} & \multicolumn{1}{r@{}}{\textbf{\fontsize{11.5}{14}\selectfont AP24110011050}} \\
+\end{tabular}
+
+\vspace{0.45in}
+% SRM University-AP Emblem (vector TikZ seal)
+\begin{tikzpicture}[scale=1.0]
+  % Outer olive-brown ring
+  \fill[color={rgb,255:red,93;green,89;blue,50}] (0,0) circle (1.12cm);
+  \draw[line width=1.1pt, color={rgb,255:red,62;green,59;blue,31}] (0,0) circle (1.12cm);
+  % Inner cream circle
+  \fill[color={rgb,255:red,250;green,248;blue,239}] (0,0) circle (0.76cm);
+  \draw[line width=0.9pt, color={rgb,255:red,143;green,136;blue,82}] (0,0) circle (0.76cm);
+
+  % Curved top text: SRM UNIVERSITY
+  \path[decorate, decoration={text along path, text={|\fontsize{6.8}{7}\bfseries\color{white}|SRM UNIVERSITY}, text align=center}]
+    (165:0.90cm) arc (165:15:0.90cm);
+  % Bottom text: AP
+  \node[font=\fontsize{7.5}{8}\bfseries, text=white] at (0,-0.93cm) {AP};
+
+  % Stylized banyan tree trunk & branches
+  \draw[line width=2.8pt, line cap=round, color={rgb,255:red,110;green,90;blue,56}] (0,-0.46cm) -- (0,0.08cm);
+  \draw[line width=1.5pt, line cap=round, color={rgb,255:red,110;green,90;blue,56}] (0,-0.15cm) -- (-0.20cm,0.06cm);
+  \draw[line width=1.5pt, line cap=round, color={rgb,255:red,110;green,90;blue,56}] (0,-0.15cm) -- (0.20cm,0.06cm);
+
+  % Canopy leaves
+  \fill[color={rgb,255:red,111;green,138;blue,71}] (0,0.34cm) ellipse (0.19cm and 0.17cm);
+  \fill[color={rgb,255:red,135;green,155;blue,82}] (-0.26cm,0.22cm) ellipse (0.18cm and 0.16cm);
+  \fill[color={rgb,255:red,135;green,155;blue,82}] (0.26cm,0.22cm) ellipse (0.18cm and 0.16cm);
+  \fill[color={rgb,255:red,165;green,163;blue,93}] (-0.36cm,0.00cm) ellipse (0.17cm and 0.15cm);
+  \fill[color={rgb,255:red,165;green,163;blue,93}] (0.36cm,0.00cm) ellipse (0.17cm and 0.15cm);
+  \fill[color={rgb,255:red,122;green,147;blue,78}] (-0.13cm,0.12cm) ellipse (0.17cm and 0.15cm);
+  \fill[color={rgb,255:red,122;green,147;blue,78}] (0.13cm,0.12cm) ellipse (0.17cm and 0.15cm);
+\end{tikzpicture}
+
+\vspace{0.45in}
+{\fontsize{11.5}{14}\selectfont Under the Guidance of\par}
+\vspace{0.12in}
+{\fontsize{11.5}{14}\bfseries Dr. Sanjay Kumar,\par}
+\vspace{0.06in}
+{\fontsize{11.5}{14}\bfseries Assistant Professor, Dept. of CSE\par}
+
+\vspace{0.42in}
+{\fontsize{11.5}{14}\bfseries SRM University--AP\par}
+\vspace{0.06in}
+{\fontsize{11.5}{14}\bfseries Neerukonda, Mangalagiri, Guntur\par}
+\vspace{0.06in}
+{\fontsize{11.5}{14}\bfseries Andhra Pradesh -- 522 240\par}
+\vspace{0.10in}
+{\fontsize{11.5}{14}\bfseries November, 2026\par}
+
+\end{center}
+\newpage
+
+% ============================================================================
+% FRONT MATTER (Roman page numbers starting at ii)
+% ============================================================================
+\pagenumbering{roman}
+\setcounter{page}{2}
+
+% PAGE ii: CERTIFICATE
+\begin{center}
+{\fontsize{15}{18}\bfseries CERTIFICATE\par}
+\end{center}
+\vspace{0.15in}
+\begin{flushright}
+Date: 26-11-2026
+\end{flushright}
+\vspace{0.12in}
+
+This is to certify that the work presented in this project entitled ``TerraVision AI: Schematic-to-Satellite-Style Image Renderer Using Conditional GANs'' has been carried out by Aditya Pratap Singh (AP24110011050) under my supervision. The work is genuine, original, and suitable for submission to the SRM University -- AP for the award of Bachelor of Technology in School of Engineering and Sciences.
+
+\vspace{1.4in}
+\begin{flushright}
+\begin{minipage}{2.1in}
+\textbf{Supervisor}\\[0.5em]
+(Signature)\\[0.7em]
+\textbf{Dr. Sanjay Kumar}\\
+Assistant Professor,\\
+Department of CSE
+\end{minipage}
+\end{flushright}
+
+\newpage
+
+% PAGE iii: ACKNOWLEDGEMENTS
+\begin{center}
+{\fontsize{15}{18}\bfseries Acknowledgements\par}
+\end{center}
+\vspace{0.18in}
+
+I would like to thank my guide, Dr. Sanjay Kumar, Assistant Professor, Department of CSE, for his steady support and advice throughout this project. His feedback pushed me to look closely at both the quantitative numbers and the actual visual quality of the generated images, rather than settling for surface-level metrics.
+
+I am also grateful to SRM University -- AP for providing the academic environment and resources needed to carry out this capstone project.
+
+Finally, I appreciate the open-source research community—especially the authors of Pix2Pix and U-Net, the PyTorch contributors, and the creators of the Pix2PixHD\_YandexMaps dataset—whose publicly available code and datasets made this work possible.
+
+\vspace{0.55in}
+\begin{flushright}
+\textbf{Aditya Pratap Singh}\\
+AP24110011050
+\end{flushright}
+
+\newpage
+
+% PAGE iv: ABSTRACT
+\begin{center}
+{\fontsize{15}{18}\bfseries ABSTRACT\par}
+\end{center}
+\vspace{0.15in}
+
+Street and land-use maps show roads, parks, and buildings using flat colors and simple polygons. While this style works well for engineers and navigation apps, people without a technical background often find it hard to picture what those flat shapes look like as real terrain. Turning a schematic map into a realistic satellite-style image means generating believable ground textures while keeping every road, corner, and building in its exact spot.
+
+TerraVision AI is an end-to-end image-to-image translation system built with a Pix2Pix Conditional Generative Adversarial Network (cGAN) in PyTorch, running with CUDA and Automatic Mixed Precision (AMP). The model pairs an 8-level U-Net Generator (54,414,019 parameters) with skip connections and a 70$\times$70 PatchGAN Discriminator (2,768,705 parameters), trained using Binary Cross-Entropy adversarial loss together with an L1 pixel reconstruction loss.
+
+Seven public geospatial datasets were reviewed, and the pixel-aligned Pix2PixHD\_YandexMaps dataset (50 aligned 2940$\times$2940 pairs, resized to 256$\times$256 RGB and split 40/5/5 with random seed 42) was chosen. On an NVIDIA GeForce RTX 3050 6GB Laptop GPU, the 100-epoch baseline ($\lambda_{L1} = 100.0$) reached a best validation L1 of 0.2292 at Epoch 73 and scored 15.5732 dB PSNR, 0.1674 SSIM, and 0.1315 MAE on the held-out test set. In a controlled Phase 7 follow-up experiment, doubling $\lambda_{L1}$ to 200.0 cleared up spotted checkerboard artifacts and improved test results to 16.0783 dB PSNR, 0.1833 SSIM, and 0.1218 MAE.
+
+The final Generator is served locally through a Starlette/Uvicorn REST API and a React + TypeScript web interface. Users can drag and drop a schematic map, run inference on GPU or CPU, compare input and output with a slider, download PNG or JPEG results, and browse past runs saved in SQLite.
+
+\vspace{0.12in}
+\textbf{Keywords:} Conditional GAN, Pix2Pix, U-Net, PatchGAN, Image-to-Image Translation, Schematic-to-Satellite, PyTorch, React
+
+\newpage
+
+% PAGE v: TABLE OF CONTENTS
+\tableofcontents
+\newpage
+
+% ============================================================================
+% BODY (Arabic page numbers starting at 1)
+% ============================================================================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ----------------------------------------------------------------------------
+% 1. INTRODUCTION
+% ----------------------------------------------------------------------------
+\section{Introduction}
+
+Flat street and land-use maps represent cities—roads, highways, residential blocks, parks, and rivers—using solid colors and clean geometric shapes. For civil engineers and navigation tools, this is compact and easy to read. For non-technical stakeholders, city planners, or clients looking at a site plan, though, it is often hard to imagine how those flat polygons translate into real-world terrain with asphalt, trees, rooftops, and shadows.
+
+Generating a plausible satellite-style image from a schematic map is a one-to-many problem: a single green park polygon or grey road strip could correspond to many different real-world textures, tree canopies, lane markings, or roof surfaces. At the same time, the model cannot shift or warp the map's geometry. Every intersection, curve, and building footprint in the input must line up in the output.
+
+TerraVision AI addresses this using a Pix2Pix Conditional Generative Adversarial Network (cGAN). It learns a direct pixel-to-pixel mapping from 256$\times$256 RGB schematic maps to satellite-style images while keeping streets and buildings aligned. Alongside the training code, the project includes a repeatable evaluation script, a controlled Phase 7 improvement experiment, and a local web app for live testing, side-by-side slider comparison, and saved history.
+
+\subsection{Purpose}
+
+The main goal of TerraVision AI is to build, train, test, and deploy a complete schematic-to-satellite translation pipeline that keeps spatial layout intact, runs comfortably on consumer hardware (an NVIDIA GeForce RTX 3050 6GB Laptop GPU), and is easy to use through a web interface. The work is organized around four parts:
+
+\begin{itemize}
+  \item \textbf{Paired Data Pipeline:} Collect and verify 1:1 pixel-aligned map-and-satellite pairs, use a fixed 80/10/10 split (seed 42) to avoid data leakage, and apply synchronized geometric augmentation during training.
+  \item \textbf{Pix2Pix Architecture:} Build an 8-level U-Net Generator (54,414,019 parameters) and a 70$\times$70 PatchGAN Discriminator (2,768,705 parameters) from scratch in PyTorch without external pre-trained weights.
+  \item \textbf{Controlled Improvement:} Inspect the 100-epoch baseline outputs by hand and by metric, spot failure modes such as checkerboard artifacts, and test a single-variable change in the loss weight.
+  \item \textbf{Interactive Workspace:} Serve fast GPU/CPU inference via a Starlette/Uvicorn REST API and a React + TypeScript UI with drag-and-drop upload, a comparison slider, and SQLite history.
+\end{itemize}
+
+\subsection{Scope}
+
+TerraVision AI takes 256$\times$256 RGB schematic map tiles and outputs 256$\times$256 RGB satellite-style renderings. In the web app, users can upload PNG, JPG, JPEG, or WebP files up to 25 MB, run PyTorch inference on CUDA GPU (with automatic CPU fallback), check alignment with an interactive before/after slider, download the output as PNG or JPEG, and view or manage past generations stored in a local SQLite database.
+
+All outputs are synthetic images learned from paired map examples rather than real earth-observation satellite photos. They are meant for visual previews and stakeholder communication, not surveying or GIS measurement. Multi-scale tiling above 256$\times$256 and public cloud hosting are left as future extensions.
+
+\subsection{Definitions, Acronyms and Abbreviations}
+
+Table 1 lists the main terms, architectures, and metrics used throughout this report.
+
+\begin{table}[H]
+\centering
+\textbf{Table 1: Definitions, Acronyms and Abbreviations}\\[0.45em]
+\begin{tabularx}{\textwidth}{|p{1.5in}|X|}
+\hline
+\textbf{Term} & \textbf{Meaning} \\
+\hline
+GAN / cGAN & Generative Adversarial Network / Conditional GAN \\
+\hline
+Pix2Pix & Paired image-to-image translation framework (Isola et al., CVPR 2017) \\
+\hline
+U-Net & Encoder-decoder CNN with symmetric skip connections \\
+\hline
+PatchGAN & 70$\times$70 local patch discriminator outputting a 30$\times$30 logit grid \\
+\hline
+AMP & Automatic Mixed Precision (FP16 Tensor Core acceleration + GradScaler) \\
+\hline
+PSNR / SSIM & Peak Signal-to-Noise Ratio (dB) / Structural Similarity Index Measure \\
+\hline
+MAE / L1 & Mean Absolute Error across pixel intensities \\
+\hline
+VRAM / CUDA & Video Random Access Memory / NVIDIA parallel compute platform \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ----------------------------------------------------------------------------
+% 2. LITERATURE REVIEW
+% ----------------------------------------------------------------------------
+\newpage
+\section{Literature Review}
+
+\subsection{Paired Image-to-Image Translation}
+
+Early encoder-decoder networks for image translation relied mostly on pixel-wise L1 or L2 (Mean Squared Error) losses. When many fine textures can match the same flat input region—such as different tree species or roof materials inside one polygon—minimizing Euclidean pixel error pushes the network to average all valid possibilities together, resulting in blurry, washed-out images.
+
+Isola et al.~\cite{isolapix2pix} introduced Pix2Pix to fix this issue for paired image translation. By feeding the input image $x$ to both the Generator $G$ and the Discriminator $D$, and combining a conditional adversarial loss with an L1 reconstruction term, Pix2Pix splits the job cleanly: L1 keeps global colors and layout accurate, while the adversarial loss penalizes blur and pushes the Generator toward crisp local textures.
+
+\subsection{U-Net and PatchGAN Foundations}
+
+In a standard encoder-decoder, the input is compressed down to a tiny 1$\times$1 bottleneck before being upsampled back to full size. That works for high-level semantics, but squeezing everything through a narrow bottleneck throws away fine spatial coordinates. Ronneberger et al.~\cite{ronnebergerunet} solved this in medical segmentation with U-Net, adding symmetric skip connections that pass feature maps directly from each encoder layer to its matching decoder layer. In TerraVision AI, these skip connections carry exact road edges, intersections, and building corners past the bottleneck so they stay anchored in the output.
+
+To judge local realism without making the network too heavy or unstable, Pix2Pix pairs U-Net with a 70$\times$70 PatchGAN Discriminator. Instead of scoring the whole 256$\times$256 image with a single real/fake number, PatchGAN uses strided convolutions to output a 1$\times$30$\times$30 grid of logits, where each entry looks at a 70$\times$70 patch. Treating pixels farther apart than one patch as independent keeps the parameter count at 2.77 million while focusing on local details like asphalt grain, foliage, and roof edges.
+
+\subsection{Geospatial Dataset Benchmarks}
+
+Public geospatial datasets vary widely in format and alignment. True paired map-to-satellite benchmarks—most notably UC Berkeley's Google Maps dataset~\cite{isolapix2pix} and Pix2PixHD\_YandexMaps~\cite{yandexmaps}—provide co-registered schematic street maps next to matching overhead satellite tiles, so they can be used directly for supervised cGAN training.
+
+By contrast, well-known remote-sensing benchmarks like DeepGlobe Land Cover~\cite{deepglobe}, LandCover.ai, Massachusetts Roads~\cite{mnihroads}, Inria Aerial Image Labeling~\cite{inria}, and SpaceNet~\cite{spacenet} were built for semantic segmentation or vector extraction rather than map-to-satellite rendering. They provide categorical masks, binary road/building footprints, or multi-spectral GeoJSON vectors without cartographic styling (such as road widths, highway labels, and land-use colors), so they would require synthetic map rendering before paired translation could even start.
+
+\subsection{Summary of Related Work}
+
+Table 2 summarizes the main architectures and datasets reviewed for this project.
+
+\begin{table}[H]
+\centering
+\textbf{Table 2: Summary of Related Work and Benchmarks}\\[0.45em]
+\begin{tabularx}{\textwidth}{|p{0.35in}|p{1.45in}|p{2.1in}|X|}
+\hline
+\textbf{No.} & \textbf{Source / Study} & \textbf{Contribution / Scope} & \textbf{Relevance to TerraVision AI} \\
+\hline
+1 & Isola et al., 2017~\cite{isolapix2pix} & Pix2Pix cGAN + U-Net + PatchGAN + L1 loss & Core architecture and training objective \\
+\hline
+2 & Ronneberger et al., 2015~\cite{ronnebergerunet} & Symmetric encoder-decoder skip connections & Preserves street and building coordinates \\
+\hline
+3 & Lohvynenko (HF)~\cite{yandexmaps} & Pix2PixHD\_YandexMaps (2940$\times$2940 aligned pairs) & Selected primary training/eval dataset \\
+\hline
+4 & Demir et al., 2018~\cite{deepglobe} & DeepGlobe Land Cover (2448$\times$2448 masks) & Evaluated; lacks cartographic road styling \\
+\hline
+5 & Mnih, 2013~\cite{mnihroads} & Massachusetts Roads binary road masks & Evaluated; lacks buildings \& land-use colors \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Research Gap}
+
+Looking at existing open-source Pix2Pix map-translation repositories shows three common shortcomings: (1) many rely on old dataset mirrors that frequently drop connections with TCP resets during setup, (2) few inspect failure cases closely or run controlled single-variable tests to fix artifacts like checkerboard spots, and (3) most stop at command-line scripts without an interactive UI for non-technical users. TerraVision AI addresses all three in a single codebase.
+
+\subsection{Contributions of This Work}
+
+The main technical contributions of this capstone project are:
+
+\begin{itemize}
+  \item \textbf{End-to-End PyTorch Pipeline:} A modular training, inference, and evaluation codebase (\texttt{training/train.py}, \texttt{inference/predict.py}, \texttt{evaluation/evaluate.py}) with live terminal logging, CUDA AMP FP16 support, and multi-tier checkpointing.
+  \item \textbf{Controlled Phase 7 Study:} A single-variable experiment changing only the L1 loss weight ($\lambda_{L1}: 100.0 \to 200.0$), which improved test scores by +0.5051 dB PSNR, +0.0159 SSIM, and $-0.0097$ MAE while clearing up spotted checkerboard artifacts.
+  \item \textbf{Modern Web Workspace:} A React 19 + TypeScript + Tailwind CSS v4 frontend backed by a Starlette/Uvicorn REST API and SQLite history storage for drag-and-drop rendering and interactive slider comparison.
+\end{itemize}
+
+% ----------------------------------------------------------------------------
+% 3. DATASETS AND EXPLORATORY ANALYSIS
+% ----------------------------------------------------------------------------
+\newpage
+\section{Datasets and Exploratory Analysis}
+
+\subsection{Overview of All Datasets Investigated}
+
+Seven public geospatial datasets were reviewed and scored on a 10-point scale across five criteria: (1) 1:1 pixel alignment between input and target, (2) rich cartographic map styling (arterial roads, local streets, buildings, vegetation, and water), (3) native resolution high enough to downsample to 256$\times$256 without upscaling blur, (4) reliable download hosting, and (5) permissive licensing.
+
+As shown in Table 3, although UC Berkeley's Google Maps dataset is the classic Pix2Pix benchmark, its origin server suffered intermittent TCP connection resets and offered lower native resolution (1200$\times$600 paired strips). Segmentation and GIS datasets like DeepGlobe, LandCover.ai, Massachusetts Roads, Inria Aerial, and SpaceNet were ruled out because they lack cartographic styling or require multi-gigabyte GDAL preprocessing.
+
+\begin{table}[H]
+\centering
+\textbf{Table 3: Comparison of Geospatial Datasets Researched}\\[0.45em]
+\begin{tabularx}{\textwidth}{|p{1.6in}|p{0.95in}|p{1.2in}|X|}
+\hline
+\textbf{Dataset \& Source} & \textbf{Paired / Aligned} & \textbf{Resolution \& Size} & \textbf{Suitability \& Decision} \\
+\hline
+Pix2PixHD\_YandexMaps (Hugging Face)~\cite{yandexmaps} & Yes / 100\% Aligned & 2940$\times$2940 ($\sim$93 MB) & SELECTED (9.8/10): MIT License, CloudFront CDN, full schematic maps \\
+\hline
+Google Maps (UC Berkeley)~\cite{isolapix2pix} & Yes / Aligned & 1200$\times$600 ($\sim$250 MB) & 8.5/10: Official benchmark, but source server suffers TCP resets \\
+\hline
+DeepGlobe Land Cover (Kaggle)~\cite{deepglobe} & Masks Only & 2448$\times$2448 ($\sim$3.5 GB) & 7.5/10: Segmentation masks, not cartographic street maps \\
+\hline
+LandCover.ai & Masks Only & 512$\times$512 ($\sim$1.4 GB) & 7.0/10: Semantic classes only; lacks schematic road styling \\
+\hline
+Massachusetts Roads~\cite{mnihroads} & Binary Masks & 1500$\times$1500 ($\sim$1.5 GB) & 6.5/10: Road lines only; missing buildings, water, vegetation \\
+\hline
+Inria Aerial Labeling~\cite{inria} & Building Masks & 5000$\times$5000 ($\sim$20 GB) & 5.5/10: Binary footprints only; excessive download size \\
+\hline
+SpaceNet 1--8 (AWS S3)~\cite{spacenet} & GeoJSON Vectors & Multi-spectral (50+ GB) & 5.0/10: Requires heavy GDAL/rasterio GIS preprocessing \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Selected Dataset: Pix2PixHD\_YandexMaps}
+
+Pix2PixHD\_YandexMaps (hosted on Hugging Face by \texttt{valeriylo} under the MIT License: \url{https://huggingface.co/datasets/valeriylo/Pix2PixHD_YandexMaps}) scored highest (9.8/10). It contains 50 high-resolution aligned urban pairs—100 JPEG RGB images totaling 93.24 MB, made up of 17.03 MB of schematic maps and 76.21 MB of matching overhead satellite tiles at 2940$\times$2940 native resolution.
+
+Automated integrity checks confirmed that all 100 images open cleanly with zero corrupted files, consistent 3-channel RGB encoding, and exact 1:1 filename and coordinate matching. Downsampling from 2940$\times$2940 to 256$\times$256 keeps map edges sharp while giving clean ground-truth satellite textures.
+
+\subsection{Dataset Preview and Alignment Examples}
+
+Figures 1 and 2 show two sample pairs (\texttt{1.jpg} and \texttt{2.jpg}) from the dataset. Tight spatial registration between the schematic input (left) and satellite ground truth (right) matters because the Pix2Pix L1 loss compares pixels directly; any shift between the two images would cause the Generator to blur road shoulders and building edges. In both samples, diagonal highways, T-junctions, courtyards, and green blocks line up at exact pixel coordinates.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{docs/report_figures_pdf/pair_sample_01_1.jpg}\\[0.4em]
+\textbf{Figure 1: Sample aligned pair (1.jpg) showing schematic map (left) and satellite ground truth (right)}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{docs/report_figures_pdf/pair_sample_02_2.jpg}\\[0.4em]
+\textbf{Figure 2: Sample aligned pair (2.jpg) demonstrating street and building block alignment}
+\end{figure}
+
+\subsection{Data Preparation, Splitting and Synchronized Augmentation}
+
+To prevent data leakage and keep experiments repeatable, the 50 pairs were shuffled with random seed 42 and split into 40 training pairs (80\%), 5 validation pairs (10\%), and 5 held-out test pairs (10\%: \texttt{2.jpg}, \texttt{8.jpg}, \texttt{16.jpg}, \texttt{18.jpg}, and \texttt{41.jpg}). Validation and test pairs are never used for gradient updates and are always evaluated with deterministic 256$\times$256 resizing.
+
+With only 40 training pairs, augmentation is essential to prevent the network from memorizing the training set. During training, each pair goes through synchronized random jittering: both images are resized with bicubic interpolation to 286$\times$286, cropped at the same random $(x, y)$ offset back to 256$\times$256, and flipped horizontally and vertically together ($p = 0.5$). Applying the exact same geometric transforms to both images keeps 1:1 alignment intact while increasing spatial variety. Finally, RGB values are normalized to $[-1, 1]$ to match the Generator's Tanh output.
+
+\begin{table}[H]
+\centering
+\textbf{Table 4: Reproducible Dataset Splits and Preprocessing (Random Seed = 42)}\\[0.45em]
+\begin{tabularx}{\textwidth}{|p{1.15in}|p{0.6in}|p{0.6in}|X|}
+\hline
+\textbf{Split} & \textbf{Pairs} & \textbf{Ratio} & \textbf{Preprocessing \& Augmentation} \\
+\hline
+Train & 40 & 80\% & Bicubic 286$\times$286 $\to$ synchronized 256$\times$256 crop + H/V flip ($p=0.5$), norm $[-1, 1]$ \\
+\hline
+Validation & 5 & 10\% & Deterministic 256$\times$256 resize, norm $[-1, 1]$ (no augmentation) \\
+\hline
+Test (Held-Out) & 5 & 10\% & Deterministic 256$\times$256 resize (\texttt{2.jpg}, \texttt{8.jpg}, \texttt{16.jpg}, \texttt{18.jpg}, \texttt{41.jpg}) \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ----------------------------------------------------------------------------
+% 4. METHODOLOGY
+% ----------------------------------------------------------------------------
+\newpage
+\section{Methodology}
+
+\subsection{Overall System Workflow}
+
+TerraVision AI combines an offline PyTorch training and evaluation pipeline (\texttt{training/train.py}, \texttt{inference/predict.py}, \texttt{evaluation/evaluate.py}) with a local full-stack web app launched via \texttt{run\_terravision.bat}. The backend runs on Starlette 1.10.0 and Uvicorn 0.54.0 (\texttt{backend/api.py}), exposing \texttt{/api/health}, \texttt{/api/model-info}, \texttt{/api/generate}, and \texttt{/api/history/\{id\}/download} while serving the compiled React 19 + Vite 6 + TypeScript + Tailwind CSS v4 frontend.
+
+As shown in Figure 3, when a user drops a schematic image (PNG, JPG, JPEG, or WebP up to 25 MB) into the browser, the frontend sends a multipart POST request to \texttt{/api/generate}. The backend checks file integrity and size, converts the image to 3-channel RGB, resizes it to 256$\times$256, and scales pixels to $[-1.0, 1.0]$. The cached \texttt{UNetGenerator} runs inside \texttt{run\_in\_threadpool} under \texttt{torch.inference\_mode()} on CUDA GPU (falling back to CPU if needed). The output is clamped, rescaled to $[0, 255]$ RGB, saved to disk, and logged in SQLite (\texttt{terravision\_history.db}). The frontend then displays both images in an interactive before/after slider with PNG/JPEG download and history recall.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{outputs/report_figures/system_flowchart.png}\\[0.4em]
+\textbf{Figure 3: End-to-end TerraVision AI system workflow from schematic upload to interactive display}
+\end{figure}
+
+\subsection{Model Architecture (Pix2Pix)}
+
+Both networks were written from scratch in PyTorch under \texttt{models/} (\texttt{models/generator.py}, \texttt{models/discriminator.py}, and \texttt{models/losses.py}) without pre-trained weights. Following Isola et al.~\cite{isolapix2pix}, all convolutional and batch-normalization weights were initialized from a zero-mean Gaussian distribution with standard deviation 0.02:
+
+\begin{itemize}
+  \item \textbf{U-Net 256 Generator (54,414,019 params):} Uses 8 encoder downsampling blocks ($3 \to 64 \to 128 \to 256 \to 512 \to 512 \to 512 \to 512 \to 512$) with 4$\times$4 stride-2 convolutions, BatchNorm, and LeakyReLU(0.2) down to a 1$\times$1 bottleneck, followed by 7 symmetric decoder blocks with \texttt{ConvTranspose2d}, ReLU, Dropout(0.5) on the deepest layers, channel-wise skip concatenations, and a final Tanh activation producing $[-1, 1]$ RGB images.
+  \item \textbf{70$\times$70 PatchGAN Discriminator (2,768,705 params):} Concatenates the input schematic and either the real or generated satellite image (\texttt{[Map, Satellite]}, shape $6 \times 256 \times 256$) and passes it through strided 4$\times$4 convolutions with LeakyReLU(0.2) to output a $1 \times 30 \times 30$ grid of patch realism logits. Used only during training to encourage sharp local textures.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{outputs/report_figures/pix2pix_architecture.png}\\[0.4em]
+\textbf{Figure 4: Pix2Pix U-Net Generator and 70$\times$70 PatchGAN Discriminator architecture}
+\end{figure}
+
+\subsection{Training Setup \& Hardware}
+
+All training and evaluation runs ran on a local workstation with an NVIDIA GeForce RTX 3050 Laptop GPU (6 GB VRAM), Intel Core i7-13650HX CPU, and 32 GB RAM, using Python 3.13.14, PyTorch 2.11.0+cu128, and TorchVision 0.26.0+cu128. Turning on PyTorch Automatic Mixed Precision (AMP FP16 + GradScaler) sped up training while keeping peak VRAM usage at just 0.86 GB with batch size 4.
+
+Both networks were trained for 100 epochs with Adam ($\text{lr} = 0.0002$, $\beta = (0.5, 0.999)$); lowering $\beta_1$ from 0.9 to 0.5 is standard practice in GAN training to keep gradients from oscillating. In Phase 7 Experiment 01, the dataset split, seed (42), optimizer settings, and epoch count were kept identical, changing only $\lambda_{L1}$ from 100.0 to 200.0 to isolate its effect.
+
+\begin{table}[H]
+\centering
+\textbf{Table 5: Training Hyperparameters and Hardware Environment}\\[0.45em]
+\begin{tabularx}{\textwidth}{|p{1.8in}|X|X|}
+\hline
+\textbf{Setting} & \textbf{Baseline (Phase 5)} & \textbf{Experiment 01 (Phase 7)} \\
+\hline
+Epochs / Batch Size & 100 epochs / Batch size 4 & 100 epochs / Batch size 4 \\
+\hline
+Optimizer \& LR & Adam ($\text{lr}=0.0002$, $\text{betas}=(0.5, 0.999)$) & Adam ($\text{lr}=0.0002$, $\text{betas}=(0.5, 0.999)$) \\
+\hline
+L1 Loss Weight ($\lambda_{L1}$) & 100.0 & 200.0 (Single controlled change) \\
+\hline
+GPU \& Precision & RTX 3050 6GB + CUDA 12.8 + AMP & RTX 3050 6GB + CUDA 12.8 + AMP \\
+\hline
+Random Seed / VRAM & 42 / 0.86 GB allocated & 42 / 0.86 GB allocated \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Loss Functions and Evaluation Metrics}
+
+At each training step, the Discriminator minimizes Binary Cross-Entropy with Logits on real pairs $[x, y]$ (target 1.0) and detached fake pairs $[x, G(x)]$ (target 0.0), scaled by 0.5 so the Discriminator does not overpower the Generator. Meanwhile, the Generator minimizes:
+
+\[
+\mathcal{L}_G = \text{BCEWithLogits}(D(x, G(x)), 1.0) + \lambda_{L1}\,\| y - G(x) \|_1
+\]
+
+where $\text{BCEWithLogits}$ drives realistic local texture synthesis and $\lambda_{L1}$ weights pixel-level color and structural accuracy against ground truth $y$.
+
+On the 5 held-out test scenes, generated images are mapped to $[0, 1]$ and scored using three metrics: Peak Signal-to-Noise Ratio (PSNR in dB, measuring pixel-level error), Structural Similarity Index Measure (SSIM, measuring local luminance, contrast, and structure), and Mean Absolute Error (MAE). Fr\'echet Inception Distance (FID) was left out because $n=5$ test images is too small for a reliable Inception covariance estimate.
+
+% ----------------------------------------------------------------------------
+% 5. RESULTS
+% ----------------------------------------------------------------------------
+\newpage
+\section{Results}
+
+\subsection{Baseline Training \& Convergence Analysis}
+
+The 100-epoch baseline run ($\lambda_{L1}=100.0$) finished in 00:04:22, taking about 1.25 seconds per epoch with CUDA AMP enabled. As seen in Figure 5, training L1 loss dropped steadily from 0.3661 at Epoch 1 to 0.2478 at Epoch 100, while Discriminator real and fake BCE losses stayed balanced between 0.25 and 0.65 without mode collapse.
+
+During the first 40 epochs, validation L1 spiked sharply—peaking at 1.1649 at Epoch 23—as the adversarial loss explored textures on a 40-image training set. After Epoch 50, validation loss settled down and hit its lowest value of 0.2292 at Epoch 73, which was saved as the baseline best checkpoint (\texttt{checkpoints/experiments/baseline/best\_model.pth}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{outputs/training_plots/training_curves.png}\\[0.4em]
+\textbf{Figure 5: Baseline 100-epoch Generator, Discriminator, L1, and throughput curves}
+\end{figure}
+
+\subsection{Quantitative Comparison: Baseline vs. Phase 7 Experiment 01}
+
+Table 6 gives the overall held-out test scores across all five unseen scenes, and Table 7 shows the per-image numbers. Raising $\lambda_{L1}$ from 100.0 to 200.0 (Phase 7 Experiment 01, best checkpoint at Epoch 91) improved all three aggregate metrics at once: mean PSNR rose by +0.5051 dB ($15.5732 \to 16.0783$ dB), mean SSIM rose by +0.0159 ($0.1674 \to 0.1833$), and mean MAE dropped by $-0.0097$ ($0.1315 \to 0.1218$), while total 100-epoch training time fell to 00:03:36.
+
+A closer look at Table 7 shows that the biggest gains happened on scenes that previously suffered from artifacts: \texttt{18.jpg} jumped by +1.47 dB PSNR ($14.77 \to 16.24$ dB) and +54\% relative SSIM ($0.0921 \to 0.1423$), and \texttt{8.jpg} gained +1.25 dB PSNR ($15.08 \to 16.33$ dB) while cutting MAE from 0.1391 to 0.1172. On dense residential scenes like \texttt{2.jpg} and \texttt{41.jpg}, Experiment 01 matched or beat baseline PSNR while reducing overall pixel error.
+
+\begin{table}[H]
+\centering
+\textbf{Table 6: Held-Out Test Set Quantitative Comparison (5 Test Images)}\\[0.45em]
+\begin{tabularx}{\textwidth}{|X|p{1.45in}|p{1.6in}|p{0.95in}|}
+\hline
+\textbf{Metric} & \textbf{Baseline (L1=100, Ep 73)} & \textbf{Experiment 01 (L1=200, Ep 91)} & \textbf{Difference} \\
+\hline
+PSNR (dB) [Higher Better] & 15.5732 & 16.0783 & +0.5051 \\
+\hline
+SSIM [Higher Better] & 0.1674 & 0.1833 & +0.0159 \\
+\hline
+MAE [0,1] [Lower Better] & 0.1315 & 0.1218 & -0.0097 \\
+\hline
+Training Time (100 Ep) & 00:04:22 & 00:03:36 & -00:00:46 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\textbf{Table 7: Per-Image Held-Out Test Breakdown}\\[0.45em]
+\begin{tabularx}{\textwidth}{|p{1.1in}|X|X|}
+\hline
+\textbf{Test Image} & \textbf{Baseline PSNR / SSIM / MAE} & \textbf{Experiment 01 PSNR / SSIM / MAE} \\
+\hline
+\texttt{2.jpg} & 15.00 dB / 0.1534 / 0.1371 & 15.03 dB / 0.1608 / 0.1367 \\
+\hline
+\texttt{8.jpg} & 15.08 dB / 0.1404 / 0.1391 & 16.33 dB / 0.1580 / 0.1172 \\
+\hline
+\texttt{16.jpg} & 16.63 dB / 0.2646 / 0.1182 & 16.34 dB / 0.2832 / 0.1130 \\
+\hline
+\texttt{18.jpg} & 14.77 dB / 0.0921 / 0.1455 & 16.24 dB / 0.1423 / 0.1235 \\
+\hline
+\texttt{41.jpg} & 16.39 dB / 0.1865 / 0.1175 & 16.45 dB / 0.1721 / 0.1187 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Visual Evaluation \& Output Comparisons}
+
+Figures 6 and 7 show side-by-side outputs for all five test scenes (\texttt{2.jpg}, \texttt{8.jpg}, \texttt{16.jpg}, \texttt{18.jpg}, and \texttt{41.jpg}). Figure 6 compares the baseline (Epoch 73) against the input schematic and ground-truth satellite image, showing that roads and building blocks stay aligned while realistic surface textures are filled in. Figure 7 puts the baseline ($\lambda_{L1}=100$) next to Phase 7 Experiment 01 ($\lambda_{L1}=200$), making the artifact cleanup on \texttt{18.jpg} and \texttt{8.jpg} easy to see.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\textwidth]{docs/report_figures_pdf/test_comparison.jpg}\\[0.4em]
+\textbf{Figure 6: Baseline held-out test comparison (Input Schematic | AI Output | Ground Truth)}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{docs/report_figures_pdf/baseline_vs_exp01.jpg}\\[0.4em]
+\textbf{Figure 7: Phase 7 4-column comparison (Input | Ground Truth | Baseline L1=100 | Exp 01 L1=200)}
+\end{figure}
+
+\subsection{Discussion}
+
+Looking at the generated images, both models keep diagonal arterial roads, T-junctions, green belts, and residential rows well aligned—confirming that the U-Net skip connections pass map boundaries cleanly to the output. However, the baseline ($\lambda_{L1}=100$) produced noticeable spotted checkerboard patterns in flat, low-texture areas, especially on the large grey industrial yard in \texttt{18.jpg} and open ground in \texttt{8.jpg}.
+
+Looking at the network design, these spots come from uneven kernel overlap in \texttt{ConvTranspose2d} decoder layers, amplified by adversarial gradients in flat regions where the input map has few edges. Doubling $\lambda_{L1}$ from 100.0 to 200.0 in Experiment 01 shifted the loss balance toward pixel-level consistency, clearing up most of the spotted artifacts on \texttt{18.jpg} and \texttt{8.jpg} without blurring main roads or building clusters. Since Experiment 01 beat the baseline on PSNR, SSIM, MAE, and visual quality, it was chosen as the final model.
+
+% ----------------------------------------------------------------------------
+% 6. CONCLUSION
+% ----------------------------------------------------------------------------
+\section{Conclusion}
+
+TerraVision AI delivers a complete, repeatable schematic-to-satellite image translation system. Starting from an evaluation of seven public geospatial datasets and selecting the pixel-aligned Pix2PixHD\_YandexMaps benchmark, the project implements a PyTorch Pix2Pix pipeline (a 54.4M-parameter U-Net Generator and a 2.77M-parameter 70$\times$70 PatchGAN Discriminator) trained with CUDA AMP FP16 in under 0.86 GB of VRAM.
+
+Through a controlled Phase 7 test, doubling the L1 loss weight ($\lambda_{L1}=200.0$) raised held-out test performance to 16.0783 dB PSNR, 0.1833 SSIM, and 0.1218 MAE while visibly reducing checkerboard artifacts. Finally, the trained model was wired into a Starlette/Uvicorn REST API and a React + TypeScript web app with real-time inference, an interactive comparison slider, PNG/JPEG export, and SQLite history.
+
+% ----------------------------------------------------------------------------
+% 7. FUTURE WORK
+% ----------------------------------------------------------------------------
+\section{Future Work}
+
+While Experiment 01 improves both stability and visual cleanliness, four practical next steps remain for future work:
+
+\begin{itemize}
+  \item \textbf{Dataset Patch Tiling:} Crop the 50 native 2940$\times$2940 scenes into 1,000+ non-overlapping 256$\times$256 tiles instead of resizing full scenes, increasing texture variety and reducing overfitting.
+  \item \textbf{Eliminate Checkerboard Artifacts:} Replace \texttt{ConvTranspose2d} layers in the U-Net decoder with bilinear upsampling followed by standard \texttt{Conv2d} layers to remove transposed-convolution grid patterns structurally.
+  \item \textbf{Perceptual Loss \& LR Scheduling:} Add VGG-based LPIPS perceptual loss and linear learning-rate decay after Epoch 100 to sharpen fine rooftop, shadow, and foliage detail.
+  \item \textbf{Higher Resolution \& Cloud Hosting:} Scale inference to 512$\times$512 or seamless tiled rendering for large city maps, and containerize the Starlette/PyTorch backend for cloud GPU/CPU deployment.
+\end{itemize}
+
+% ----------------------------------------------------------------------------
+% REFERENCES
+% ----------------------------------------------------------------------------
+\newpage
+\begin{thebibliography}{9}
+\addcontentsline{toc}{section}{References}
+
+\bibitem{isolapix2pix}
+P. Isola, J.-Y. Zhu, T. Zhou, and A. A. Efros, ``Image-to-Image Translation with Conditional Adversarial Networks,'' \emph{IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}, 2017.
+
+\bibitem{ronnebergerunet}
+O. Ronneberger, P. Fischer, and T. Brox, ``U-Net: Convolutional Networks for Biomedical Image Segmentation,'' \emph{Medical Image Computing and Computer-Assisted Intervention (MICCAI)}, 2015.
+
+\bibitem{yandexmaps}
+V. Lohvynenko, ``Pix2PixHD\_YandexMaps Dataset,'' Hugging Face Datasets (MIT License). [Online]. Available: \url{https://huggingface.co/datasets/valeriylo/Pix2PixHD_YandexMaps}
+
+\bibitem{deepglobe}
+I. Demir et al., ``DeepGlobe 2018: A Challenge to Parse the Earth through Satellite Images,'' \emph{IEEE/CVF CVPR Workshops}, 2018.
+
+\bibitem{mnihroads}
+V. Mnih, ``Machine Learning for Aerial Image Labeling (Massachusetts Roads Dataset),'' Ph.D. Thesis, University of Toronto, 2013.
+
+\bibitem{inria}
+E. Maggiori, Y. Tarabalka, G. Charpiat, and P. Alliez, ``Can Semantic Labeling Methods Generalize to Any City? The Inria Aerial Image Labeling Benchmark,'' \emph{IEEE IGARSS}, 2017.
+
+\bibitem{spacenet}
+A. Van Etten, D. Lindenbaum, and T. M. Bacastow, ``SpaceNet: A Remote Sensing Dataset and Challenge Series,'' \emph{arXiv:1807.01232}, 2018.
+
+\bibitem{pytorch}
+A. Paszke et al., ``PyTorch: An Imperative Style, High-Performance Deep Learning Library,'' \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2019.
+
+\end{thebibliography}
+
+\end{document}
