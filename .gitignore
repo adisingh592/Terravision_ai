@@ -22,11 +22,18 @@ dataset/processed/*
 dataset/train/*
 dataset/validation/*
 dataset/test/*
+dataset/combined/
+dataset/external/
 TerraVisionAI/dataset/raw/*
 TerraVisionAI/dataset/processed/*
 TerraVisionAI/dataset/train/*
 TerraVisionAI/dataset/validation/*
 TerraVisionAI/dataset/test/*
+TerraVisionAI/dataset/combined/
+TerraVisionAI/dataset/external/
+*.zip
+*.tar.gz
+*.7z
 !dataset/**/.gitkeep
 !TerraVisionAI/**/.gitkeep
 

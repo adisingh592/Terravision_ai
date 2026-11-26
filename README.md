@@ -65,9 +65,11 @@ Upload Schematic (React UI) ─► Starlette/Uvicorn API (/api/generate)
 
 ## 6. Dataset
 
-- **Source:** [`valeriylo/Pix2PixHD_YandexMaps`](https://huggingface.co/datasets/valeriylo/Pix2PixHD_YandexMaps) (MIT License)
-- **Composition:** `50` aligned schematic-map and satellite pairs (`2940×2940` raw $\to$ `256×256` RGB)
-- **Splits (`seed=42`):** `40` Train (`80%`) / `5` Validation (`10%`) / `5` Held-Out Test (`10%`)
+- **Baseline Source:** [`valeriylo/Pix2PixHD_YandexMaps`](https://huggingface.co/datasets/valeriylo/Pix2PixHD_YandexMaps) (MIT License) — `50` aligned pairs (`40` Train / `5` Validation / `5` Test, `seed=42`)
+- **Expanded Multi-Dataset (`scripts/download_all_datasets.py`):** Combines **YandexMaps** (`50` pairs) + **Google Maps** (`alogreer/maps-to-satellite`, `1,096` pairs) + **DeepGlobe Land Cover** (`Zongrong/DeepGlobe_LandCover_Classification_Dataset`, `300` paired scenes) into `dataset/combined/`:
+  - `combined/train`: `1,296` paired images (`256×256` RGB)
+  - `combined/validation`: `145` paired images (`256×256` RGB)
+  - `combined/test`: `5` held-out YandexMaps test images
 - **Augmentation (Train only):** Synchronized `286→256` random jitter crop + horizontal/vertical flips (`p=0.5`)
 
 ---
@@ -111,14 +113,19 @@ pip install -r requirements.txt
 npm --prefix frontend install
 npm --prefix frontend run build
 
-# 3. Download & prepare dataset (excluded from git)
+# 3. Download & prepare baseline dataset (excluded from git)
 python preprocessing/download_dataset.py
 python preprocessing/prepare_and_split.py
+
+# 4. (Optional) Download expanded Google Maps + DeepGlobe dataset & train (175 epochs)
+python scripts/download_all_datasets.py
+.\train_all_datasets.bat
 ```
 
 ### Run the Web Application
 ```powershell
-# Single all-in-one Windows launcher (checks model, frontend build, starts API+UI & opens browser at http://127.0.0.1:8000)
+# Single all-in-one Windows launcher (loads best checkpoint: gmaps_deepglobe_v1 -> Phase 7 -> Baseline,
+# serves API + React UI at http://127.0.0.1:8000)
 .\run_terravision.bat
 
 # Or manual launch:

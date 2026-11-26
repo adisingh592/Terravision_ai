@@ -50,15 +50,19 @@ def create_dataloaders(
         train_loader (DataLoader): Training DataLoader with augmentation and shuffling.
         val_loader (DataLoader or None): Validation DataLoader without augmentation.
     """
-    # Default path resolution relative to PROJECT_ROOT
+    # Default path resolution relative to TERRAVISION_DATASET_ROOT or PROJECT_ROOT/dataset
+    dataset_root = os.environ.get("TERRAVISION_DATASET_ROOT", os.path.join(PROJECT_ROOT, "dataset"))
+    if not os.path.isabs(dataset_root):
+        dataset_root = os.path.join(PROJECT_ROOT, dataset_root)
+
     if train_maps_dir is None:
-        train_maps_dir = os.path.join(PROJECT_ROOT, "dataset", "train", "maps")
+        train_maps_dir = os.path.join(dataset_root, "train", "maps")
     if train_sats_dir is None:
-        train_sats_dir = os.path.join(PROJECT_ROOT, "dataset", "train", "satellites")
+        train_sats_dir = os.path.join(dataset_root, "train", "satellites")
     if val_maps_dir is None:
-        val_maps_dir = os.path.join(PROJECT_ROOT, "dataset", "validation", "maps")
+        val_maps_dir = os.path.join(dataset_root, "validation", "maps")
     if val_sats_dir is None:
-        val_sats_dir = os.path.join(PROJECT_ROOT, "dataset", "validation", "satellites")
+        val_sats_dir = os.path.join(dataset_root, "validation", "satellites")
 
     # Pin memory only if CUDA is actually available
     use_pin_memory = pin_memory and torch.cuda.is_available()

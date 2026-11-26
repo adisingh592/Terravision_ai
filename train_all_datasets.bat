@@ -3,10 +3,9 @@ setlocal
 cd /d "%~dp0"
 
 echo ======================================================================
-echo   TerraVision AI - Multi-Dataset Pix2Pix Training Launcher
-echo   Dataset : dataset\combined (YandexMaps + Google Maps + LandCover.ai
-echo             + Mass Roads + DeepGlobe + Inria + SpaceNet)
-echo   Model   : U-Net Generator + 70x70 PatchGAN (lambda_L1=200.0)
+echo   TerraVision AI - Training Launcher
+echo   Datasets : YandexMaps + Google Maps + DeepGlobe Land Cover
+echo   Model    : Pix2Pix (U-Net Generator + 70x70 PatchGAN, lambda_L1=200)
 echo ======================================================================
 echo.
 
@@ -17,10 +16,10 @@ if not exist ".venv\Scripts\python.exe" (
 )
 
 if not exist "dataset\combined\train\maps" (
-    echo [INFO] Combined dataset not found yet. Running downloader first...
+    echo [INFO] Combined dataset not found. Downloading Google Maps + DeepGlobe...
     ".venv\Scripts\python.exe" scripts\download_all_datasets.py
     if errorlevel 1 (
-        echo [ERROR] Dataset preparation failed.
+        echo [ERROR] Dataset download failed.
         pause
         exit /b 1
     )
@@ -28,13 +27,13 @@ if not exist "dataset\combined\train\maps" (
 
 set "TERRAVISION_DATASET_ROOT=%~dp0dataset\combined"
 
-echo [START] Launching Pix2Pix multi-dataset training in live terminal...
-echo [INFO] Experiment: multi_dataset_v1 ^| Epochs: 100 ^| Batch Size: 4 ^| lambda_L1: 200.0
+echo [START] Launching Pix2Pix training on YandexMaps + Google Maps + DeepGlobe...
+echo [INFO] Experiment: gmaps_deepglobe_v1 ^| Epochs: 175 ^| Batch Size: 4 ^| lambda_L1: 200.0
 echo.
 
 ".venv\Scripts\python.exe" training\train.py ^
-    --experiment multi_dataset_v1 ^
-    --epochs 100 ^
+    --experiment gmaps_deepglobe_v1 ^
+    --epochs 175 ^
     --batch-size 4 ^
     --lambda-l1 200.0 ^
     --sample-interval 5 ^
@@ -48,6 +47,6 @@ if errorlevel 1 (
 )
 
 echo.
-echo [DONE] Multi-dataset training complete!
-echo [INFO] Best checkpoint saved to: checkpoints\experiments\multi_dataset_v1\best_model.pth
+echo [DONE] Training complete!
+echo [INFO] Best checkpoint saved to: checkpoints\experiments\gmaps_deepglobe_v1\best_model.pth
 pause

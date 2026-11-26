@@ -25,6 +25,7 @@ def find_best_checkpoint():
     improved model over the baseline) and verifies its existence.
     """
     candidates = [
+        os.path.join(PROJECT_ROOT, "checkpoints", "experiments", "gmaps_deepglobe_v1", "best_model.pth"),
         os.path.join(PROJECT_ROOT, "experiments", "phase7", "experiment_01", "checkpoints", "best_model.pth"),
         DEFAULT_CHECKPOINT,
         os.path.join(PROJECT_ROOT, "checkpoints", "experiments", "baseline", "latest_checkpoint.pth"),
